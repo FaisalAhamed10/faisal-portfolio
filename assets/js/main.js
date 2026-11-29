@@ -122,15 +122,15 @@ const SITES = [
     text: "An online store for Thanjavur-made health malts and natural vegetable powders, with combo offers, product stories and a fast mobile checkout.", tags: ["Shopify", "Liquid", "Payments", "SEO"] },
   { name: "Laksh Interior", url: "https://lakshinterior.in/", img: "lakshinterior", h: 1514, color: "#c08a3e", cat: "WordPress site · Construction & interiors",
     text: "A business website for a construction and interior design company with service pages, project showcase and consultation enquiries.", tags: ["WordPress", "Elementor", "Lead forms", "SEO"] },
-  { name: "DEVA Photography", url: "https://deva-photography.netlify.app/", img: "deva-photography", h: 2900, color: "#c9a96e", cat: "Custom website · Photography",
+  { name: "DEVA Photography", url: "https://faisalahamed10.github.io/deva-photography/", img: "deva-photography", h: 2900, color: "#c9a96e", cat: "Custom website · Photography",
     text: "An editorial portfolio for a photography studio — cinematic scroll animation, a filterable gallery and booking enquiries.", tags: ["HTML / CSS / JS", "GSAP", "Netlify", "Gallery"] },
   { name: "Alfis Beauty", url: "https://alfisbeauty.com/", img: "alfisbeauty", h: 2562, color: "#d4a537", cat: "Shopify store · Skincare",
     text: "A premium skincare store with bestseller collections, ritual kits, offer banners and a clean shopping experience on every screen.", tags: ["Shopify", "Custom sections", "Offers", "Mobile-first"] },
-  { name: "CALENDRIA", url: "https://calendria-skincare.netlify.app/", img: "calendria", h: 2658, color: "#e8891c", cat: "Custom website · Botanical skincare",
+  { name: "CALENDRIA", url: "https://faisalahamed10.github.io/calendria/", img: "calendria", h: 2658, color: "#e8891c", cat: "Custom website · Botanical skincare",
     text: "A luxury calendula skincare brand site with a 3D blooming flower and serum, scroll-driven storytelling, an ingredient explorer and a full cash-on-delivery checkout.", tags: ["React", "Three.js", "GSAP", "Netlify"] },
-  { name: "Dentora", url: "https://dentora-smiles.netlify.app/", img: "dentora", h: 3106, color: "#1e6fa8", cat: "Custom website · Dental clinic",
+  { name: "Dentora", url: "https://faisalahamed10.github.io/dentora/", img: "dentora", h: 3106, color: "#1e6fa8", cat: "Custom website · Dental clinic",
     text: "A premium dental clinic website with smooth scroll animations, a full treatment catalogue, an interactive \"why choose us\" showcase and appointment booking.", tags: ["HTML / CSS / JS", "GSAP", "Lenis", "Netlify"] },
-  { name: "PÉTALE", url: "https://petale-atelier.netlify.app/", img: "petale", h: 2250, color: "#b3394f", cat: "Custom store · Luxury bouquets",
+  { name: "PÉTALE", url: "https://faisalahamed10.github.io/petale/", img: "petale", h: 2250, color: "#b3394f", cat: "Custom store · Luxury bouquets",
     text: "A luxury flower boutique with a 3D bouquet that blooms and scatters petals as you scroll, a bouquet customiser, collections and a full cart experience.", tags: ["React", "Three.js", "GSAP", "Netlify"] },
 ];
 
@@ -258,9 +258,17 @@ function buildChrome() {
 
   // newsletter
   const nl = $(".newsletter");
+  const onNetlify = /netlify\.app$/.test(location.hostname);
   nl.addEventListener("submit", async (e) => {
     e.preventDefault();
     const msg = $(".newsletter-msg");
+    if (!onNetlify) {
+      // No form backend on this host: open an email to us with the address filled in.
+      const who = (new FormData(nl).get("email") || "").toString().trim().slice(0, 120);
+      location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("Newsletter signup")}&body=${encodeURIComponent("Please add me to the newsletter: " + who)}`;
+      msg.style.color = ""; msg.textContent = "Your email app is opening. Just press Send to subscribe."; nl.reset();
+      return;
+    }
     try {
       const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(nl)).toString() });
       if (!res.ok) throw new Error();
@@ -1167,7 +1175,7 @@ function pageContact() {
     const win = window.open(url, "_blank");
     if (win) win.opener = null; else location.href = url;
     // keep a copy in Netlify Forms too (silently ignored if it fails)
-    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() }).catch(() => {});
+    if (/netlify\.app$/.test(location.hostname)) fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() }).catch(() => {});
     status.className = "form__status ok";
     status.innerHTML = `WhatsApp is opening with your details — just tap <b>Send</b> there. Didn't open? <a href="${url}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Open WhatsApp</a>`;
     form.reset();
@@ -1177,7 +1185,7 @@ function pageContact() {
 /* ---------- live visitors (footer): Netlify Function + Blobs, live site only ---------- */
 function initVisitors() {
   const box = $("#visitors");
-  if (!box || location.protocol !== "https:" || !window.fetch) return;
+  if (!box || location.protocol !== "https:" || !window.fetch || !/netlify\.app$/.test(location.hostname)) return;
   let id = store.get("vid"), first = !id;
   if (!id) { id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^a-z0-9]/gi, "").slice(0, 24); store.set("vid", id); }
   const ping = async () => {
