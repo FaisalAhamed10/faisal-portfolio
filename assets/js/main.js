@@ -132,6 +132,8 @@ const SITES = [
     text: "A premium dental clinic website with smooth scroll animations, a full treatment catalogue, an interactive \"why choose us\" showcase and appointment booking.", tags: ["HTML / CSS / JS", "GSAP", "Lenis", "Netlify"] },
   { name: "PÉTALE", url: "https://faisalahamed10.github.io/petale/", img: "petale", h: 2250, color: "#b3394f", cat: "Custom store · Luxury bouquets",
     text: "A luxury flower boutique with a 3D bouquet that blooms and scatters petals as you scroll, a bouquet customiser, collections and a full cart experience.", tags: ["React", "Three.js", "GSAP", "Netlify"] },
+  { name: "Oriel Coffee House", url: "https://faisalahamed10.github.io/oriel-cafe/", img: "oriel-cafe", h: 2250, color: "#b8864b", cat: "Custom website · Specialty café",
+    text: "A premium café website with a real-time 3D coffee cup, a scroll-driven bean-to-cup espresso story, an explorable 3D café interior and an interactive menu.", tags: ["React", "Three.js", "GSAP", "GitHub Pages"] },
 ];
 
 // Posters in assets/img/posters/ — [file, industry]
