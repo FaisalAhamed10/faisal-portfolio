@@ -140,6 +140,8 @@ const SITES = [
     text: "The back office for an online store: sales charts, order fulfilment, refunds, stock levels and customer history in one clean dashboard. The live demo runs on sample data.", tags: ["React", "TypeScript", "Tailwind CSS", "Dashboard"] },
   { name: "Pellea", url: "https://faisalahamed10.github.io/pellea/", img: "pellea", h: 3044, color: "#b98a62", cat: "Custom store · Dermatologist-led skincare",
     text: "A calm skincare store that prints the strength of every active on the pack, with morning and evening routines, shopping by skin concern, a journal, cart and checkout.", tags: ["React", "TypeScript", "GSAP", "Tailwind CSS"] },
+  { name: "Bobblo", url: "https://faisalahamed10.github.io/bobblo-toys/", img: "bobblo-toys", h: 3336, color: "#f26a21", cat: "Custom store · Toys & games",
+    text: "A playful toy store where shoppers spin every toy in 3D, pick colours, ride a conveyor belt of new arrivals and find toys by age, with a wishlist, cart and order tracking.", tags: ["Next.js", "React", "Three.js", "TypeScript"] },
 ];
 
 // Posters in assets/img/posters/ — [file, industry]
