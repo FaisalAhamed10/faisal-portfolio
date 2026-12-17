@@ -134,6 +134,12 @@ const SITES = [
     text: "A luxury flower boutique with a 3D bouquet that blooms and scatters petals as you scroll, a bouquet customiser, collections and a full cart experience.", tags: ["React", "Three.js", "GSAP", "Netlify"] },
   { name: "Oriel Coffee House", url: "https://faisalahamed10.github.io/oriel-cafe/", img: "oriel-cafe", h: 2250, color: "#b8864b", cat: "Custom website · Specialty café",
     text: "A premium café website with a real-time 3D coffee cup, a scroll-driven bean-to-cup espresso story, an explorable 3D café interior and an interactive menu.", tags: ["React", "Three.js", "GSAP", "GitHub Pages"] },
+  { name: "ALBEDO", url: "https://faisalahamed10.github.io/albedo/", img: "albedo", h: 2775, color: "#c98a2b", cat: "Custom store · Luxury skincare",
+    text: "A luxury skincare store with a cinematic lit hero, a serum you can turn in 3D, an ingredient explorer, product comparison, wishlist and a full cart and checkout.", tags: ["React", "TypeScript", "Three.js", "GSAP"] },
+  { name: "ALBEDO Admin", url: "https://faisalahamed10.github.io/albedo-admin/", img: "albedo-admin", h: 2390, color: "#a8621f", cat: "Admin dashboard · E-commerce operations", group: "software",
+    text: "The back office for an online store: sales charts, order fulfilment, refunds, stock levels and customer history in one clean dashboard. The live demo runs on sample data.", tags: ["React", "TypeScript", "Tailwind CSS", "Dashboard"] },
+  { name: "Pellea", url: "https://faisalahamed10.github.io/pellea/", img: "pellea", h: 3044, color: "#b98a62", cat: "Custom store · Dermatologist-led skincare",
+    text: "A calm skincare store that prints the strength of every active on the pack, with morning and evening routines, shopping by skin concern, a journal, cart and checkout.", tags: ["React", "TypeScript", "GSAP", "Tailwind CSS"] },
 ];
 
 // Posters in assets/img/posters/ — [file, industry]
@@ -719,7 +725,7 @@ function initSites() {
   stack.innerHTML = SITES.map((s, i) => `
     <article class="site-card" style="--sc:${s.color}">
       <div class="site-card__info">
-        <span class="site-card__num">0${i + 1}<i>/ 0${SITES.length}</i></span>
+        <span class="site-card__num">${String(i + 1).padStart(2, "0")}<i>/ ${String(SITES.length).padStart(2, "0")}</i></span>
         <span class="eyebrow">${s.cat}</span>
         <h3>${s.name}</h3>
         <p>${s.text}</p>
@@ -1011,8 +1017,10 @@ function buildWork() {
   const SOCIAL = "Social & Creatives";
   const sites = SITES.map((x) => {
       const [build, industry] = x.cat.split(" · ");
-      const store = /shopify|woocommerce|store/i.test(build); // online stores live under E-commerce
-      return { kind: "site", title: x.name, cat: store ? "ecommerce" : "web", catLabel: store ? "E-commerce" : "Web Development", badge: "Live", color: x.color, text: x.text, tools: x.tags, img: x.img, url: x.url,
+      // online stores live under E-commerce, apps marked group: "software" under Custom Software, the rest under Web Development
+      const cat = x.group || (/shopify|woocommerce|store/i.test(build) ? "ecommerce" : "web");
+      const catLabel = { ecommerce: "E-commerce", software: "Custom Software", web: "Web Development" }[cat];
+      return { kind: "site", title: x.name, cat, catLabel, badge: "Live", color: x.color, text: x.text, tools: x.tags, img: x.img, url: x.url,
         scope: [[build, "Build"], [industry, "Industry"], ["Live", "Status"]] };
     });
   return [
@@ -1029,6 +1037,7 @@ function buildWork() {
       return { kind: "posters", title, cat: "social", catLabel: SOCIAL, badge: `${list.length} posters`, color: "#ea580c", text, tools: inds, list,
         scope: [[list.length, "Posters"], [inds.length, "Industries"], ["Feed + story", "Formats"]] };
     }),
+    ...sites.filter((x) => x.cat === "software"),
     ...PROJECTS.filter((x) => x.cat !== "ecommerce"),
   ];
 }
